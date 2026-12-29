@@ -326,19 +326,43 @@ renderer.domElement.addEventListener('pointermove', e => {
 addEventListener('pointerup', () => down = false);
 addEventListener('pointercancel', () => down = false);
 
+
 function shoot() {
   if (enemies.length === 0) return;
+
   const target = enemies[0];
-  const startPoint = new THREE.Vector3(player.position.x, .9, player.position.z - .2);
-  const end = target.g.position.clone().add(new THREE.Vector3(0, target.boss ? 1.7 : 1, 0));
-  const d = end.clone().sub(startPoint);
-  const mesh = new THREE.Mesh(
-    new THREE.SphereGeometry(.08, 8, 8),
-    new THREE.MeshBasicMaterial({ color: 0x9d5cff })
-  );
-  mesh.position.copy(startPoint);
-  scene.add(mesh);
-  bullets.push({ m: mesh, d: d.normalize(), life: 0, target });
+
+  // Setiap Shadow Squad akan menembak
+  for (let i = 0; i < allies.length; i++) {
+    const shooter = allies[i];
+
+    const startPoint = new THREE.Vector3(
+      shooter.position.x,
+      shooter === player ? 0.9 : 0.85,
+      shooter.position.z - 0.2
+    );
+
+    const end = target.g.position.clone().add(
+      new THREE.Vector3(0, target.boss ? 1.7 : 1, 0)
+    );
+
+    const d = end.sub(startPoint);
+
+    const mesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.09, 8, 8),
+      new THREE.MeshBasicMaterial({ color: 0x9d5cff })
+    );
+
+    mesh.position.copy(startPoint);
+    scene.add(mesh);
+
+    bullets.push({
+      m: mesh,
+      d: d.normalize(),
+      life: 0,
+      target: target
+    });
+  }
 }
 
 function loop(t) {
