@@ -1,4 +1,4 @@
-const CACHE = 'apaii-shadow-v2';
+const CACHE = 'apaii-shadow-v3';
 const ASSETS = [
   './',
   './index.html',
