@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#09091c"><meta name="description" content="Apaii Shadow Survival - 3D anime survival runner">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css"><title>Apaii Shadow Survival</title>
+</head>
+<body>
+<div id="game">
+  <div class="topbar"><div><b>APAIi</b> <span>SHADOW SURVIVAL</span></div><div class="stats"><span>LV <b id="level">1</b></span><span>◆ <b id="gems">0</b></span></div></div>
+  <div class="hud"><div class="pill">⚔ SHADOW SQUAD <b id="squad">1</b></div><div class="pill">WAVE <b id="wave">1</b></div></div>
+  <div id="stageLabel">DUNGEON GATE</div>
+  <div id="message">Seret kiri / kanan untuk bergerak</div>
+  <div id="overlay"><div class="panel"><div class="logo">APAIi <em>SHADOW</em></div><h1>SHADOW SURVIVAL</h1><p>3D Anime Runner • Kumpul shadow, pilih gate dan kalahkan monster.</p><button id="start">MULA BERMAIN</button><small>Prototaip 3D • Kawalan sentuh</small></div></div>
+  <div class="bottom"><div class="tip">◀ SERET ▶</div><button id="pause">Ⅱ</button></div>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module" src="game.js"></script>
+<script>
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+</script>
+</body></html>

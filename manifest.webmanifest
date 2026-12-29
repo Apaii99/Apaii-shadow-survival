@@ -1,0 +1,1 @@
+{"name": "Apaii Shadow Survival", "short_name": "Shadow Survival", "start_url": "./", "display": "standalone", "background_color": "#09091c", "theme_color": "#09091c", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]}
